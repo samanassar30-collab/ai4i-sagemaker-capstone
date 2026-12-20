@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.pem
+credentials*
+config.local.*
+.venv/
