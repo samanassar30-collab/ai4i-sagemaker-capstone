@@ -15,6 +15,7 @@ UCI AI4I 2020 Predictive Maintenance Dataset (S. Matzka, 2020), DOI
 | `src/preprocess.py` | Shared feature schema, encoding and input validation |
 | `notebooks/01_data_prep_and_baseline.ipynb` | Inspection, plots, seeded 70/15/15 split, preprocessing, majority baseline |
 | `notebooks/02_model_selection.ipynb` | XGBoost vs baseline, one controlled change, selection on validation |
+| `notebooks/03_aws_session1_training.ipynb` | AWS session 1: S3 upload, SageMaker training job, model package (see `docs/aws_session1_runbook.md`) |
 | `data/splits/`, `data/sagemaker/` | Reproducible splits and SageMaker-format CSVs |
 | `artifacts/` | `preprocess.json`, `selected_model_config.json`, validation results |
 | `figures/` | Plots used in the report |
