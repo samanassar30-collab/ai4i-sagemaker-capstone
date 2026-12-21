@@ -16,6 +16,10 @@ UCI AI4I 2020 Predictive Maintenance Dataset (S. Matzka, 2020), DOI
 | `notebooks/01_data_prep_and_baseline.ipynb` | Inspection, plots, seeded 70/15/15 split, preprocessing, majority baseline |
 | `notebooks/02_model_selection.ipynb` | XGBoost vs baseline, one controlled change, selection on validation |
 | `notebooks/03_aws_session1_training.ipynb` | AWS session 1: S3 upload, SageMaker training job, model package (see `docs/aws_session1_runbook.md`) |
+| `notebooks/04_aws_session2_deployment.ipynb` | AWS session 2: real-time endpoint, client tests, full test set, consistency, latency, recreate, cleanup (see `docs/aws_session2_runbook.md`) |
+| `src/inference_client.py` | Inference client: input validation, CSV encoding, endpoint call, readable result |
+| `artifacts/model/` | Deployable package from session 1: `model.tar.gz`, `manifest.json` (SHA-256, schema, threshold, versions) |
+| `artifacts/training_job_summary.json` | SageMaker training job evidence (masked) |
 | `data/splits/`, `data/sagemaker/` | Reproducible splits and SageMaker-format CSVs |
 | `artifacts/` | `preprocess.json`, `selected_model_config.json`, validation results |
 | `figures/` | Plots used in the report |
@@ -35,9 +39,12 @@ cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_data_prep
 ```
 Python 3.13 locally; xgboost 1.7.6 matches the SageMaker built-in XGBoost 1.7-1 container.
 
+SageMaker training job `ai4i-xgb-2026-12-21-10-59-16-826` (ml.m5.large, 145 billable s,
+validation aucpr 0.808) reproduces the selected model exactly on validation (F1 0.7527).
+
 ## Still to come
-SageMaker training job, deployment (endpoint / Batch Transform), inference client and tests,
-evaluation of deployed outputs, resource use, cleanup and limitations.
+AWS session 2 results (deployment, client tests, deployed test-set metrics, latency, recreate,
+cleanup), resource use and limitations.
 
 ## Acknowledgements
 Workflow informed by the AWS Academy Cloud ML Module 3 labs; code written for this project.
