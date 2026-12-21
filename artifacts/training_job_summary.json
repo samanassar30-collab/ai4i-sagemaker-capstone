@@ -1,0 +1,30 @@
+{
+  "training_job_name": "ai4i-xgb-2026-12-21-10-59-16-826",
+  "status": "Completed",
+  "secondary_status": "Completed",
+  "instance_type": "ml.m5.large",
+  "instance_count": 1,
+  "training_seconds": 145,
+  "billable_seconds": 145,
+  "fit_wall_clock_seconds": 221.7,
+  "start": "2026-12-21 10:59:59.802000+00:00",
+  "end": "2026-12-21 11:02:24.147000+00:00",
+  "final_metrics": {
+    "validation:aucpr": 0.8080000281333923,
+    "train:aucpr": 0.9997000098228455
+  },
+  "image": "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/sagemaker-xgboost:1.7-1",
+  "model_artifact_s3": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/ai4i-capstone/model/ai4i-xgb-2026-12-21-10-59-16-826/output/model.tar.gz",
+  "hyperparameters": {
+    "objective": "binary:logistic",
+    "num_round": "200",
+    "max_depth": "5",
+    "eta": "0.1",
+    "subsample": "0.8",
+    "min_child_weight": "1",
+    "eval_metric": "aucpr",
+    "seed": "42",
+    "scale_pos_weight": "1"
+  },
+  "region": "us-east-1"
+}

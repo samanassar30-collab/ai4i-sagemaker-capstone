@@ -1,0 +1,67 @@
+{
+  "model_version": "ai4i-xgb-v1",
+  "selected_candidate": "A: original (scale_pos_weight=1)",
+  "algorithm": "SageMaker built-in XGBoost",
+  "container_version": "1.7-1",
+  "xgboost_version": "1.7.6",
+  "hyperparameters": {
+    "objective": "binary:logistic",
+    "num_round": "200",
+    "max_depth": "5",
+    "eta": "0.1",
+    "subsample": "0.8",
+    "min_child_weight": "1",
+    "eval_metric": "aucpr",
+    "seed": "42",
+    "scale_pos_weight": "1"
+  },
+  "threshold": 0.5,
+  "score_meaning": "binary:logistic model score in [0,1]; not a calibrated probability",
+  "feature_order": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "selection_rule": "highest validation F1 for class 1, tie -> higher recall",
+  "validation_results": {
+    "Majority baseline": {
+      "accuracy": 0.966,
+      "precision (1)": 0.0,
+      "recall (1)": 0.0,
+      "F1 (1)": 0.0,
+      "PR-AUC (score)": null,
+      "TN": 1449,
+      "FP": 0,
+      "FN": 51,
+      "TP": 0,
+      "train seconds": 0.0
+    },
+    "A: original (scale_pos_weight=1)": {
+      "accuracy": 0.9847,
+      "precision (1)": 0.8333,
+      "recall (1)": 0.6863,
+      "F1 (1)": 0.7527,
+      "PR-AUC (score)": 0.8097,
+      "TN": 1442,
+      "FP": 7,
+      "FN": 16,
+      "TP": 35,
+      "train seconds": 0.32
+    },
+    "B: change (scale_pos_weight=28.54)": {
+      "accuracy": 0.9767,
+      "precision (1)": 0.6379,
+      "recall (1)": 0.7255,
+      "F1 (1)": 0.6789,
+      "PR-AUC (score)": 0.7725,
+      "TN": 1428,
+      "FP": 21,
+      "FN": 14,
+      "TP": 37,
+      "train seconds": 0.31
+    }
+  }
+}

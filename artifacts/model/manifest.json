@@ -1,0 +1,58 @@
+{
+  "model_version": "ai4i-xgb-v1",
+  "model_file": "model.tar.gz (contains xgboost-model)",
+  "model_sha256": "9332488741d710ee91ecaf90b1051647f47c66268c9825b10c08199dabdc336c",
+  "model_size_bytes": 115683,
+  "training_job_name": "ai4i-xgb-2026-12-21-10-59-16-826",
+  "container": "sagemaker-xgboost:1.7-1",
+  "xgboost_version": "1.7.6",
+  "feature_order": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "units": {
+    "Type": "category L/M/H",
+    "Air temperature [K]": "kelvin",
+    "Process temperature [K]": "kelvin",
+    "Rotational speed [rpm]": "rpm",
+    "Torque [Nm]": "newton metres",
+    "Tool wear [min]": "minutes"
+  },
+  "type_encoding": {
+    "L": 0,
+    "M": 1,
+    "H": 2
+  },
+  "threshold": 0.5,
+  "score_meaning": "binary:logistic model score in [0,1]; not a calibrated probability",
+  "input_format": "text/csv, 6 columns in feature_order, no header, no label",
+  "environment": {
+    "python": "3.10.20",
+    "sagemaker": "2.189.0",
+    "boto3": "1.45.2",
+    "xgboost": "1.7.6",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "kernel": "python3"
+  },
+  "validation_check": {
+    "SageMaker-trained model": {
+      "accuracy": 0.9847,
+      "precision (1)": 0.8333,
+      "recall (1)": 0.6863,
+      "F1 (1)": 0.7527
+    },
+    "notebook 02 (local)": {
+      "accuracy": 0.9847,
+      "precision (1)": 0.8333,
+      "recall (1)": 0.6863,
+      "F1 (1)": 0.7527
+    }
+  },
+  "created_utc": "2026-12-21T11:04:35+00:00"
+}
