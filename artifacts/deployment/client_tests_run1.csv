@@ -1,0 +1,11 @@
+,true label,status,warnings,sent_to_endpoint,prediction,meaning,score,model_version,request_ms,error
+V1 real failure (test set),1.0,ok,[],True,1.0,failure,0.997378,ai4i-xgb-v1,198.1,
+V2 real failure (test set),1.0,ok,[],True,1.0,failure,0.854316,ai4i-xgb-v1,198.1,
+V3 real normal (test set),0.0,ok,[],True,0.0,no failure,3.8e-05,ai4i-xgb-v1,198.1,
+V4 real normal (test set),0.0,ok,[],True,0.0,no failure,7e-05,ai4i-xgb-v1,198.1,
+"V5 lower-case type, numbers as text",,ok,[],True,0.0,no failure,3.8e-05,ai4i-xgb-v1,198.1,
+V6 tool wear above training range,,ok,['Tool wear [min] = 260 is outside the training range 0 to 253'],True,0.0,no failure,0.068721,ai4i-xgb-v1,198.1,
+I1 missing torque,,rejected,,False,,,,,,Missing field(s): Torque [Nm]
+I2 unknown type 'X',,rejected,,False,,,,,,"Unsupported Type 'X'; expected L, M or H"
+I3 speed is text,,rejected,,False,,,,,,"Rotational speed [rpm] must be a number, got 'fast'"
+I4 negative tool wear,,rejected,,False,,,,,,Tool wear [min] = -5 is outside the possible range 0 to 1000

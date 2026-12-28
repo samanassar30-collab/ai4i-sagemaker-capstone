@@ -1,0 +1,90 @@
+{
+  "dataset": {
+    "name": "UCI AI4I 2020 Predictive Maintenance Dataset",
+    "doi": "10.24432/C5HS5C",
+    "licence": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+    "file": "ai4i2020.csv",
+    "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "rows": 10000
+  },
+  "target": "Machine failure",
+  "feature_order": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "units": {
+    "Type": "category L/M/H",
+    "Air temperature [K]": "kelvin",
+    "Process temperature [K]": "kelvin",
+    "Rotational speed [rpm]": "rpm",
+    "Torque [Nm]": "newton metres",
+    "Tool wear [min]": "minutes"
+  },
+  "type_encoding": {
+    "L": 0,
+    "M": 1,
+    "H": 2
+  },
+  "scaling": "none",
+  "dropped_columns": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "train_ranges": {
+    "Air temperature [K]": {
+      "min": 295.3,
+      "max": 304.5
+    },
+    "Process temperature [K]": {
+      "min": 305.7,
+      "max": 313.8
+    },
+    "Rotational speed [rpm]": {
+      "min": 1168.0,
+      "max": 2886.0
+    },
+    "Torque [Nm]": {
+      "min": 3.8,
+      "max": 76.6
+    },
+    "Tool wear [min]": {
+      "min": 0.0,
+      "max": 253.0
+    }
+  },
+  "split": {
+    "method": "stratified train_test_split, 70/30 then 50/50",
+    "seed": 42,
+    "sizes": {
+      "train": 7000,
+      "validation": 1500,
+      "test": 1500
+    },
+    "class_1_counts": {
+      "train": 237,
+      "validation": 51,
+      "test": 51
+    }
+  },
+  "sagemaker_csv": {
+    "training": "label first, no header",
+    "inference": "features only, no header"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  }
+}

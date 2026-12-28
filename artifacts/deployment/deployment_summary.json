@@ -1,0 +1,101 @@
+{
+  "session": "AWS session 2: deployment",
+  "started_utc": "2026-12-21T20:37:05+00:00",
+  "region": "us-east-1",
+  "instance_type": "ml.m5.large",
+  "model_name": "ai4i-xgb-v1-model",
+  "endpoint_config_name": "ai4i-xgb-v1-config",
+  "endpoint_name": "ai4i-xgb-v1-endpoint",
+  "environment": {
+    "python": "3.10.20",
+    "sagemaker": "2.189.0",
+    "boto3": "1.45.2",
+    "xgboost": "1.7.6",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "kernel": "python3"
+  },
+  "model_version": "ai4i-xgb-v1",
+  "model_sha256": "9332488741d710ee91ecaf90b1051647f47c66268c9825b10c08199dabdc336c",
+  "training_job_name": "ai4i-xgb-2026-12-21-10-59-16-826",
+  "threshold": 0.5,
+  "model_s3": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/ai4i-capstone/deploy/model.tar.gz",
+  "first_deploy": {
+    "seconds_to_inservice": 226.4,
+    "status": "InService",
+    "created": "2026-12-21 20:41:10.677000+00:00",
+    "in_service_utc": "2026-12-21T20:44:57+00:00"
+  },
+  "full_test_set": {
+    "rows": 1500,
+    "requests": 6,
+    "seconds": 0.22,
+    "metrics": {
+      "Majority baseline": {
+        "accuracy": 0.966,
+        "precision (1)": 0.0,
+        "recall (1)": 0.0,
+        "F1 (1)": 0.0,
+        "PR-AUC (score)": null,
+        "TN": 1449.0,
+        "FP": 0.0,
+        "FN": 51.0,
+        "TP": 0.0
+      },
+      "Deployed XGBoost (endpoint)": {
+        "accuracy": 0.9833,
+        "precision (1)": 0.8421,
+        "recall (1)": 0.6275,
+        "F1 (1)": 0.7191,
+        "PR-AUC (score)": 0.8343,
+        "TN": 1443.0,
+        "FP": 6.0,
+        "FN": 19.0,
+        "TP": 32.0
+      }
+    }
+  },
+  "consistency": {
+    "rows": 1500,
+    "class_agreement": 1500,
+    "class_agreement_rate": 1.0,
+    "max_abs_score_diff": 0.0,
+    "mean_abs_score_diff": 0.0
+  },
+  "latency": {
+    "single reading (client + endpoint)": {
+      "requests": 50,
+      "mean_ms": 11.9,
+      "p50_ms": 11.8,
+      "p95_ms": 15.5,
+      "max_ms": 16.8
+    },
+    "250-row request": {
+      "requests": 6,
+      "mean_ms": 16.8,
+      "p50_ms": 16.4,
+      "p95_ms": 20.7,
+      "max_ms": 20.8,
+      "ms_per_row": 0.07
+    }
+  },
+  "recreate": {
+    "delete_seconds": 15.3,
+    "seconds_to_inservice": 226.3,
+    "same_results_as_first_deploy": true,
+    "in_service_utc": "2026-12-21T21:28:32+00:00"
+  },
+  "cleanup": {
+    "checked_utc": "2026-12-21T21:32:16+00:00",
+    "status_by_name": {
+      "model": "exists",
+      "endpoint config": "not found",
+      "endpoint": "not found"
+    },
+    "s3_objects_deleted": 1,
+    "s3_objects_left": 0,
+    "note": "DeleteModel denied by sandbox policy; model entry left for End Lab"
+  },
+  "finished_utc": "2026-12-21T21:33:02+00:00"
+}
