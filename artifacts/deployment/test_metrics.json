@@ -1,0 +1,24 @@
+{
+  "Majority baseline": {
+    "accuracy": 0.966,
+    "precision (1)": 0.0,
+    "recall (1)": 0.0,
+    "F1 (1)": 0.0,
+    "PR-AUC (score)": null,
+    "TN": 1449.0,
+    "FP": 0.0,
+    "FN": 51.0,
+    "TP": 0.0
+  },
+  "Deployed XGBoost (endpoint)": {
+    "accuracy": 0.9833,
+    "precision (1)": 0.8421,
+    "recall (1)": 0.6275,
+    "F1 (1)": 0.7191,
+    "PR-AUC (score)": 0.8343,
+    "TN": 1443.0,
+    "FP": 6.0,
+    "FN": 19.0,
+    "TP": 32.0
+  }
+}
