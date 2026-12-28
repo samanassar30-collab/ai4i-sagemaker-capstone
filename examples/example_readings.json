@@ -1,0 +1,10 @@
+{
+  "valid": {
+    "Type": "L",
+    "Air temperature [K]": 298.1,
+    "Process temperature [K]": 309.0,
+    "Rotational speed [rpm]": 1557,
+    "Torque [Nm]": 36.0,
+    "Tool wear [min]": 56
+  }
+}

@@ -21,6 +21,8 @@ UCI AI4I 2020 Predictive Maintenance Dataset (S. Matzka, 2020), DOI
 | `artifacts/model/` | Deployable package from session 1: `model.tar.gz`, `manifest.json` (SHA-256, schema, threshold, versions) |
 | `artifacts/training_job_summary.json` | SageMaker training job evidence (masked) |
 | `artifacts/deployment/` | Session 2 evidence: client tests, cloud test predictions and metrics, latency, deployment summary |
+| `tests/test_client_validation.py` | Invalid-input tests for the client (no AWS needed); results in `artifacts/client_validation_tests_local.csv` |
+| `examples/example_readings.json` | One example raw reading in the format the client accepts |
 | `data/splits/`, `data/sagemaker/` | Reproducible splits and SageMaker-format CSVs |
 | `artifacts/` | `preprocess.json`, `selected_model_config.json`, validation results |
 | `figures/` | Plots used in the report |
@@ -53,6 +55,8 @@ Real-time endpoint `ai4i-xgb-v1-endpoint` (XGBoost 1.7-1, one ml.m5.large), evid
 | Deployed XGBoost (through the endpoint) | 0.983 | 0.842 | 0.627 | 0.719 | 0.834 |
 
 - Client tests: 6/6 valid readings answered, 4/4 invalid readings rejected before the endpoint.
+- Extra invalid-input tests, run locally on 28 Dec without an endpoint: 7/7 rejected, including infinity and NaN
+  (`python tests/test_client_validation.py`).
 - Consistency: 1500/1500 cloud predictions equal the same model run locally (max score difference 0).
 - Latency from the notebook: single reading p50 11.8 ms, p95 15.5 ms; 250-row request p50 16.4 ms.
 - Endpoint reached InService in 226 s; deleted in 15 s and recreated in 226 s with identical answers.
