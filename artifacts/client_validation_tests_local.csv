@@ -1,0 +1,8 @@
+case,expected,actual,sent_to_endpoint,message
+missing field,rejected,rejected,False,Missing field(s): Torque [Nm]
+unsupported Type,rejected,rejected,False,"Unsupported Type 'X'; expected L, M or H"
+non-numeric value,rejected,rejected,False,"Rotational speed [rpm] must be a number, got 'fast'"
+infinity,rejected,rejected,False,"Torque [Nm] must be a finite number, got inf"
+infinity as text,rejected,rejected,False,"Torque [Nm] must be a finite number, got 'inf'"
+NaN,rejected,rejected,False,"Torque [Nm] must be a finite number, got nan"
+negative tool wear,rejected,rejected,False,Tool wear [min] = -5 is outside the possible range 0 to 1000
