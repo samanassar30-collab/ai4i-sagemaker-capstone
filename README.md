@@ -65,5 +65,6 @@ Real-time endpoint `ai4i-xgb-v1-endpoint` (XGBoost 1.7-1, one ml.m5.large), evid
   was left for End Lab, which deletes the sandbox.
 
 ## Acknowledgements
+Account IDs and the sandbox role name in the saved notebook outputs are replaced with placeholders.
 Workflow informed by the AWS Academy Cloud ML Module 3 labs; code written for this project.
 Generative AI assistance (Claude) was used with tutor approval, as stated in the report.
